@@ -73,9 +73,13 @@ p { margin: 0; }
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
+  background: #fff;
   border-bottom: 1px solid var(--line);
+}
+.site-header.menu-open {
+  z-index: 200;
+  background: #0a2444;
+  border-bottom-color: transparent;
 }
 .header-inner {
   display: flex;
@@ -621,15 +625,28 @@ input:focus, select:focus, textarea:focus {
     flex-direction: column;
     position: fixed;
     inset: 0;
-    background: var(--navy);
-    z-index: 40;
-    padding: 5.5rem 1.4rem 2rem;
+    width: 100%;
+    height: 100dvh;
+    background: #0a2444;
+    z-index: 180;
+    padding: 6.2rem 1.4rem 2rem;
     align-items: flex-start;
-    gap: 0.3rem;
+    gap: 0.15rem;
+    overflow-y: auto;
   }
-  .nav.open a { color: #fff; font-size: 1.7rem; font-family: var(--display); }
-  .nav.open a.active { color: var(--gold); box-shadow: none; }
-  .menu-btn { display: inline-flex; position: relative; z-index: 50; }
+  .nav.open a {
+    color: #fff;
+    font-size: 1.7rem;
+    font-family: var(--display);
+    width: 100%;
+    padding: 0.45rem 0;
+  }
+  .nav.open a.active,
+  .nav.open a:hover { color: var(--gold); box-shadow: none; }
+  .menu-btn { display: inline-flex; position: relative; z-index: 220; }
+  .menu-open .menu-btn { background: var(--gold); color: var(--navy); }
+  .menu-open .brand strong,
+  .menu-open .brand span { color: #fff; }
   .header-cta { display: none; }
   .utility-inner span:last-child { display: none; }
   .wa-tab {

@@ -36,7 +36,7 @@ export default function Layout() {
           </span>
         </div>
       </div>
-      <header className="site-header">
+      <header className={open ? "site-header menu-open" : "site-header"}>
         <div className="header-inner">
           <NavLink className="brand" to="/" onClick={() => setOpen(false)}>
             <img src="/brand/logo-mark.png" alt="" />
