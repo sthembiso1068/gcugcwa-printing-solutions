@@ -34,7 +34,7 @@ export default function Layout() {
           <span>{shop.utility}</span>
           <span>
             <a href={`tel:${tel}`}>{shop.phone}</a>
-            {" · "}
+            {" | "}
             <a href={`mailto:${shop.email}`}>Email the shop</a>
           </span>
         </div>

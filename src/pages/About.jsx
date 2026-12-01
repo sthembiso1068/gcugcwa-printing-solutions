@@ -34,7 +34,7 @@ export default function About() {
           </ul>
           <p style={{ marginTop: "0.9rem" }}>
             <a className="inline" href={site.shop?.maps} target="_blank" rel="noreferrer">
-              Find “{site.shop?.name}” on Google Maps
+              Find "{site.shop?.name}" on Google Maps
             </a>
           </p>
         </article>

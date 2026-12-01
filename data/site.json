@@ -16,15 +16,15 @@
     "hoursPress": "Evenings & weekends",
     "proofs": "Within 24 hours",
     "wifi": "Free for customers",
-    "utility": "Nsimbini � Mdanyana Road � Ntabankulu � Mon-Sat 07:30-17:30",
-    "footer": "A rural print floor, internet caf�, and label shop on Mdanyana Road. Owned by Sipho Isinamuva Nzama. Training arm: Isinamuva Skills Academy.",
-    "legal": "Proudly owned by Sipho Isinamuva Nzama � 100% Black-owned � Level 1 B-BBEE EME � Serving Nsimbini with quality, speed, and care."
+    "utility": "Nsimbini | Mdanyana Road | Ntabankulu | Mon-Sat 07:30-17:30",
+    "footer": "A rural print floor, internet cafe, and label shop on Mdanyana Road. Owned by Sipho Isinamuva Nzama. Training arm: Isinamuva Skills Academy.",
+    "legal": "Proudly owned by Sipho Isinamuva Nzama | 100% Black-owned | Level 1 B-BBEE EME | Serving Nsimbini with quality, speed, and care."
   },
   "home": {
-    "kicker": "Siyakwamukela eNsimbini � Plate 00",
+    "kicker": "Siyakwamukela eNsimbini | Plate 00",
     "title": "Fast printing.",
     "titleEm": "Flawless results.",
-    "lede": "Gcugcwa Printing Solutions is the walk-in print shop, internet caf�, and label press on Mdanyana Road. Schoolwork, CVs, PSIRA and SARS, waterproof product labels, shirts, mugs, canvas, and event water - printed here, not a taxi ride away.",
+    "lede": "Gcugcwa Printing Solutions is the walk-in print shop, internet cafe, and label press on Mdanyana Road. Schoolwork, CVs, PSIRA and SARS, waterproof product labels, shirts, mugs, canvas, and event water - printed here, not a taxi ride away.",
     "facts": [
       "Free Wi-Fi",
       "Proof in 24 hours",
@@ -41,7 +41,7 @@
       "/work/party-cups.jpg",
       "/work/business-cards.jpg"
     ],
-    "counterTitle": "The community caf�.",
+    "counterTitle": "The community cafe.",
     "counterText": "Learners, job seekers, and families in Ntabankulu used to spend the taxi fare just to print a project or book an ID. The counter on Mdanyana Road does that work in the room, with free Wi-Fi.",
     "counterPoints": [
       "Copies, CVs, laminating, enlargements",
@@ -78,7 +78,7 @@
         "Free Wi-Fi"
       ],
       "price": "R2 - R10 / page",
-      "note": "CV typing + print R30 - R50 � Laminating R15 - R30"
+      "note": "CV typing + print R30 - R50 | Laminating R15 - R30"
     },
     {
       "code": "02",
@@ -92,7 +92,7 @@
         "Online application"
       ],
       "price": "R30 - R120",
-      "note": "Online applications R30 - R80 � PSIRA, tax, and ID R50 - R120"
+      "note": "Online applications R30 - R80 | PSIRA, tax, and ID R50 - R120"
     },
     {
       "code": "03",
@@ -106,7 +106,7 @@
         "Business plans"
       ],
       "price": "R1.50 - R4.50 / label",
-      "note": "Business cards (100) R150 - R250 � Flyers (100 A5) R250 - R350"
+      "note": "Business cards (100) R150 - R250 | Flyers (100 A5) R250 - R350"
     },
     {
       "code": "04",
@@ -121,7 +121,7 @@
         "Personalised cap"
       ],
       "price": "From R35",
-      "note": "Keyholders R35 - R50 � Mugs & caps R85 - R120 � T-shirts R140 - R220"
+      "note": "Keyholders R35 - R50 | Mugs & caps R85 - R120 | T-shirts R140 - R220"
     },
     {
       "code": "05",
@@ -135,7 +135,7 @@
         "Ready to hang"
       ],
       "price": "From R225",
-      "note": "A3 R500 � A2 R700 � A1 R900 � A0 R1,100"
+      "note": "A3 R500 | A2 R700 | A1 R900 | A0 R1,100"
     },
     {
       "code": "06",
@@ -148,12 +148,12 @@
         "Your logo or photo on the wrap"
       ],
       "price": "50 for R600",
-      "note": "100 for R1,000 � 200 for R1,800. Price includes bottle and printing."
+      "note": "100 for R1,000 | 200 for R1,800. Price includes bottle and printing."
     },
     {
       "code": "07",
       "title": "Graduation Packages",
-      "summary": "Class of 2026 packs for cr�ches and primary schools. Photo, certificate, calendar, and gifts, priced per learner. What is inside changes with the package.",
+      "summary": "Class of 2026 packs for creches and primary schools. Photo, certificate, calendar, and gifts, priced per learner. What is inside changes with the package.",
       "points": [
         "A4 graduation photo (print only)",
         "Personalised certificate",
@@ -164,7 +164,7 @@
         "Personalised fridge magnet"
       ],
       "price": "R90 - R400+",
-      "note": "Bronze R90 � Silver R150 � Gold R200 � Platinum R300 � Diamond R400+"
+      "note": "Bronze R90 | Silver R150 | Gold R200 | Platinum R300 | Diamond R400+"
     },
     {
       "code": "08",
@@ -242,7 +242,7 @@
           "price": "R150 - R250"
         },
         {
-          "item": "Flyers, 100 � A5",
+          "item": "Flyers, 100 x A5",
           "price": "R250 - R350"
         }
       ]
@@ -255,15 +255,15 @@
       "rows": [
         {
           "item": "50 bottles",
-          "price": "R600 � R12 each"
+          "price": "R600 | R12 each"
         },
         {
           "item": "100 bottles",
-          "price": "R1,000 � R10 each"
+          "price": "R1,000 | R10 each"
         },
         {
           "item": "200 bottles",
-          "price": "R1,800 � R9 each"
+          "price": "R1,800 | R9 each"
         }
       ]
     },
@@ -298,31 +298,31 @@
           "price": "R225"
         },
         {
-          "item": "Canvas A3 (297 � 420 mm)",
+          "item": "Canvas A3 (297 x 420 mm)",
           "price": "R500"
         },
         {
-          "item": "Canvas A2 (420 � 594 mm)",
+          "item": "Canvas A2 (420 x 594 mm)",
           "price": "R700"
         },
         {
-          "item": "Canvas A1 (594 � 841 mm)",
+          "item": "Canvas A1 (594 x 841 mm)",
           "price": "R900"
         },
         {
-          "item": "Canvas A0 (841 � 1189 mm)",
+          "item": "Canvas A0 (841 x 1189 mm)",
           "price": "R1,100"
         },
         {
-          "item": "Portrait PVC A3 (297 � 420 mm)",
+          "item": "Portrait PVC A3 (297 x 420 mm)",
           "price": "R250"
         },
         {
-          "item": "Portrait PVC A2 (420 � 594 mm)",
+          "item": "Portrait PVC A2 (420 x 594 mm)",
           "price": "R350"
         },
         {
-          "item": "Portrait PVC A1 (594 � 841 mm)",
+          "item": "Portrait PVC A1 (594 x 841 mm)",
           "price": "R500"
         }
       ]
@@ -345,7 +345,7 @@
     }
   ],
   "graduation": {
-    "kicker": "Cr�ches & primary schools",
+    "kicker": "Creches & primary schools",
     "title": "2026 Graduation Packages",
     "note": "Per learner. What is inside changes with the package.",
     "line": "A special day. A brighter tomorrow.",

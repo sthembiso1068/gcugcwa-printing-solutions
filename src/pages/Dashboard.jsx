@@ -594,7 +594,7 @@ export default function Dashboard() {
                 items={draft.workTabs}
                 onChange={(workTabs) => edit({ ...draft, workTabs })}
               />
-              <p className="fine">Keep “All” as the first tab. The pictures themselves stay in the shop folder. Change the words, or hide a job.</p>
+              <p className="fine">Keep "All" as the first tab. The pictures themselves stay in the shop folder. Change the words, or hide a job.</p>
               {(draft.gallery || []).map((shot, index) => (
                 <article className="desk-card desk-shot" key={shot.src}>
                   <img src={shot.src} alt="" />

@@ -51,7 +51,7 @@ export default function Home() {
                 </section>
               ))}
             </div>
-            <p className="plate-wifi">Free Wi-Fi · {shop.owner}</p>
+            <p className="plate-wifi">Free Wi-Fi | {shop.owner}</p>
           </div>
           <div className="stamp">
             <b>{home.stamp}</b>
@@ -83,7 +83,7 @@ export default function Home() {
 
       <section className="engines">
         <article className="engine engine-dark">
-          <p className="kicker">Engine 01 · The counter</p>
+          <p className="kicker">Engine 01 | The counter</p>
           <h2>{home.counterTitle}</h2>
           <p>{home.counterText}</p>
           <ul>
@@ -96,7 +96,7 @@ export default function Home() {
           </Link>
         </article>
         <article className="engine engine-light">
-          <p className="kicker">Engine 02 · The press</p>
+          <p className="kicker">Engine 02 | The press</p>
           <h2>{home.pressTitle}</h2>
           <p>{home.pressText}</p>
           <ul>
@@ -192,7 +192,7 @@ export default function Home() {
           <small>Isinamuva Skills Academy</small>
         </div>
         <div>
-          <p className="kicker">Sister floor · Isinamuva Skills Academy</p>
+          <p className="kicker">Sister floor | Isinamuva Skills Academy</p>
           <h2>{site.coursesIntro?.motto}</h2>
           <p>
             The same computers and presses teach Word, Excel, print design, cashier work, security
