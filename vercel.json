@@ -3,5 +3,6 @@
     "api/content.js": {
       "includeFiles": "data/site.json"
     }
-  }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
