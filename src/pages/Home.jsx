@@ -1,32 +1,28 @@
 import { Link } from "react-router-dom";
-import { WHATSAPP, gallery, services, steps } from "../data";
-
-const strip = [
-  "labels-sheet",
-  "photo-mugs",
-  "canvas-couple",
-  "event-shirts",
-  "party-cups",
-  "business-cards",
-].map((key) => gallery.find((item) => item.src.includes(key)));
+import { useSite } from "../site";
 
 export default function Home() {
+  const { site, wa } = useSite();
+  const { shop, home, services, graduation } = site;
+  const visit = site.visit || {};
+  const gallery = (site.gallery || []).filter((item) => !item.hidden);
+  const strip = (home.strip || [])
+    .map((src) => gallery.find((item) => item.src === src))
+    .filter(Boolean);
+  const water = (site.priceGroups || []).find((group) => group.id === "water");
+  const canvas = (site.priceGroups || []).find((group) => group.id === "canvas");
+
   return (
     <div className="page">
       <section className="hero">
         <div>
-          <p className="kicker">Siyakwamukela eNsimbini · Plate 00</p>
+          <p className="kicker">{home.kicker}</p>
           <h1>
-            Fast printing. <em>Flawless results.</em>
+            {home.title} <em>{home.titleEm}</em>
           </h1>
-          <p className="lede">
-            Gcugcwa Printing Solutions is the walk-in print shop, internet café, and
-            label press on Mdanyana Road. Schoolwork, CVs, PSIRA and SARS, waterproof
-            product labels, shirts, mugs, canvas, and event water — printed here, not
-            a taxi ride away.
-          </p>
+          <p className="lede">{home.lede}</p>
           <div className="hero-actions">
-            <a className="btn btn-gold" href={WHATSAPP} target="_blank" rel="noreferrer">
+            <a className="btn btn-gold" href={wa("Hello Gcugcwa Printing Solutions. ")} target="_blank" rel="noreferrer">
               Order on WhatsApp
             </a>
             <Link className="btn btn-ghost" to="/pricing">
@@ -34,22 +30,32 @@ export default function Home() {
             </Link>
           </div>
           <div className="fact-row">
-            <span className="fact">Free Wi-Fi</span>
-            <span className="fact">Proof in 24 hours</span>
-            <span className="fact">Level 1 B-BBEE</span>
-            <span className="fact">Mon–Sat 07:30–17:30</span>
+            {(home.facts || []).map((fact) => (
+              <span className="fact" key={fact}>
+                {fact}
+              </span>
+            ))}
           </div>
         </div>
         <div className="poster-wrap">
-          <div className="crop marks">
-            <img
-              src="/flyers/services.jpg"
-              alt="Gcugcwa services poster: photocopy, digital help, business print, sublimation, banners, and free Wi-Fi."
-            />
+          <div className="plate marks">
+            <div className="plate-top">
+              <strong>Services</strong>
+              <span>{shop.phone}</span>
+            </div>
+            <div className="plate-grid">
+              {services.map((item) => (
+                <section key={item.code}>
+                  <h2>{item.title}</h2>
+                  <p>{item.price}</p>
+                </section>
+              ))}
+            </div>
+            <p className="plate-wifi">Free Wi-Fi · {shop.owner}</p>
           </div>
           <div className="stamp">
-            <b>Think ink, think us.</b>
-            <span>Owned by Sipho Isinamuva Nzama</span>
+            <b>{home.stamp}</b>
+            <span>{home.stampSub}</span>
           </div>
         </div>
       </section>
@@ -78,16 +84,12 @@ export default function Home() {
       <section className="engines">
         <article className="engine engine-dark">
           <p className="kicker">Engine 01 · The counter</p>
-          <h2>The community café.</h2>
-          <p>
-            Learners, job seekers, and families in Ntabankulu used to spend the taxi
-            fare just to print a project or book an ID. The counter on Mdanyana Road
-            does that work in the room, with free Wi-Fi.
-          </p>
+          <h2>{home.counterTitle}</h2>
+          <p>{home.counterText}</p>
           <ul>
-            <li>Copies, CVs, laminating, enlargements</li>
-            <li>PSIRA, SARS, Smart ID, bursaries</li>
-            <li>Free Wi-Fi while you wait</li>
+            {(home.counterPoints || []).map((point) => (
+              <li key={point}>{point}</li>
+            ))}
           </ul>
           <Link className="btn btn-gold" to="/services">
             See every service
@@ -95,16 +97,12 @@ export default function Home() {
         </article>
         <article className="engine engine-light">
           <p className="kicker">Engine 02 · The press</p>
-          <h2>Labels for people who buy bottles.</h2>
-          <p>
-            Small makers of motor oil, brake fluid, antifreeze, detergents, honey,
-            and cosmetics need short-run waterproof labels. We design the proof,
-            print the batch, and send it.
-          </p>
+          <h2>{home.pressTitle}</h2>
+          <p>{home.pressText}</p>
           <ul>
-            <li>From R1.50 a label</li>
-            <li>Branded water from R600 for 50</li>
-            <li>Courier across the corridor</li>
+            {(home.pressPoints || []).map((point) => (
+              <li key={point}>{point}</li>
+            ))}
           </ul>
         </article>
       </section>
@@ -116,7 +114,7 @@ export default function Home() {
         </div>
       </div>
       <div className="steps">
-        {steps.map((step) => (
+        {(site.steps || []).map((step) => (
           <article className="step" key={step.n}>
             <b>{step.n}</b>
             <strong>{step.title}</strong>
@@ -149,32 +147,56 @@ export default function Home() {
 
       <div className="section-head">
         <div>
-          <p className="kicker">Price posters</p>
-          <h2>The sheets we hand out.</h2>
+          <p className="kicker">Written rates</p>
+          <h2>Packages, in numbers.</h2>
         </div>
       </div>
-      <div className="poster-grid">
-        {[
-          ["/flyers/canvas.jpg", "Canvas Frames", "R225 to R1,100"],
-          ["/flyers/water.jpg", "Water Bottle Orders", "50 · 100 · 200"],
-          ["/flyers/graduation.jpg", "2026 Graduation Packages", "R90 to R400+"],
-        ].map(([src, title, note]) => (
-          <Link className="sheet-card" to="/pricing" key={src}>
-            <img src={src} alt={`${title} price poster`} />
-            <h3>{title}</h3>
-            <p>{note}</p>
-          </Link>
-        ))}
+      <div className="tickets">
+        <article className="ticket">
+          <p className="kicker">Canvas</p>
+          <h3>Canvas Frames</h3>
+          <b>{canvas?.rows?.[0]?.price || "R225"}</b>
+          <p>Up to A0. Portrait PVC from the price board.</p>
+        </article>
+        <article className="ticket">
+          <p className="kicker">Events</p>
+          <h3>Water Bottle Orders</h3>
+          <ul>
+            {(water?.rows || []).map((row) => (
+              <li key={row.item}>
+                <span>{row.item}</span>
+                <span>{row.price}</span>
+              </li>
+            ))}
+          </ul>
+          <p>{water?.note}</p>
+        </article>
+        <article className="ticket">
+          <p className="kicker">Schools</p>
+          <h3>{graduation.title}</h3>
+          <ul>
+            {(graduation.tiers || []).map((tier) => (
+              <li key={tier.name}>
+                <span>{tier.name}</span>
+                <span>{tier.price}</span>
+              </li>
+            ))}
+          </ul>
+          <p>{graduation.note}</p>
+        </article>
       </div>
 
       <section className="band">
-        <img src="/flyers/isa-logo.jpg" alt="Isinamuva Skills Academy logo" />
+        <div className="crest crest-small">
+          <span>ISA</span>
+          <small>Isinamuva Skills Academy</small>
+        </div>
         <div>
           <p className="kicker">Sister floor · Isinamuva Skills Academy</p>
-          <h2>Learn today. Lead tomorrow.</h2>
+          <h2>{site.coursesIntro?.motto}</h2>
           <p>
-            The same computers and presses teach Word, Excel, print design, cashier
-            work, security awareness, and how to start a small business.
+            The same computers and presses teach Word, Excel, print design, cashier work, security
+            awareness, and how to start a small business.
           </p>
         </div>
         <Link className="btn btn-gold" to="/academy">
@@ -185,12 +207,8 @@ export default function Home() {
       <section className="visit">
         <div>
           <p className="kicker">The shop</p>
-          <h2>Come in, or send the file.</h2>
-          <p className="lede">
-            Counter hours are 07:30 to 17:30, Monday to Saturday. WhatsApp orders are
-            taken any day. Graphic work, labels, and heat-press jobs are finished in
-            the evening and on weekends.
-          </p>
+          <h2>{visit.title}</h2>
+          <p className="lede">{visit.lede}</p>
           <div className="hero-actions">
             <Link className="btn btn-navy" to="/contact">
               Place an order
@@ -205,19 +223,19 @@ export default function Home() {
           <ul className="hours">
             <li>
               <span>Counter</span>
-              <span>Mon–Sat 07:30–17:30</span>
+              <span>{shop.hours}</span>
             </li>
             <li>
               <span>Press block</span>
-              <span>Evenings & weekends</span>
+              <span>{shop.hoursPress}</span>
             </li>
             <li>
               <span>Proofs</span>
-              <span>Within 24 hours</span>
+              <span>{shop.proofs}</span>
             </li>
             <li>
               <span>Wi-Fi</span>
-              <span>Free for customers</span>
+              <span>{shop.wifi}</span>
             </li>
           </ul>
         </div>

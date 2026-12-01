@@ -1,24 +1,17 @@
 import { useState } from "react";
-import {
-  ADDRESS,
-  EMAIL,
-  MAPS,
-  PHONE_DISPLAY,
-  PHONE_TEL,
-  TIKTOK,
-  services,
-  whatsappLink,
-} from "../data";
+import { useSite } from "../site";
 
 export default function Contact() {
+  const { site, wa, tel } = useSite();
+  const shop = site.shop || {};
   const [name, setName] = useState("");
-  const [service, setService] = useState(services[0].title);
+  const [service, setService] = useState(site.services?.[0]?.title || "");
   const [detail, setDetail] = useState("");
 
   function send(event) {
     event.preventDefault();
-    const text = `Hello Gcugcwa Printing Solutions. My name is ${name || "a customer"}. I need: ${service}. ${detail}`.trim();
-    window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
+    const text = `Hello ${shop.name}. My name is ${name || "a customer"}. I need: ${service}. ${detail}`.trim();
+    window.open(wa(text), "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -29,28 +22,27 @@ export default function Contact() {
           Talk to <span>the shop.</span>
         </h1>
         <p className="lede">
-          The fastest way in is WhatsApp. Send the photo, the wording, or the bottle
-          size. A person replies from the Nsimbini shop.
+          The fastest way in is WhatsApp. Send the photo, the wording, or the bottle size. A person replies from the Nsimbini shop.
         </p>
       </header>
       <div className="contact-grid">
         <aside className="info-panel">
           <p className="kicker">Direct</p>
-          <a className="phone-xl" href={`tel:${PHONE_TEL}`}>
-            {PHONE_DISPLAY}
+          <a className="phone-xl" href={`tel:${tel}`}>
+            {shop.phone}
           </a>
           <p style={{ marginTop: "0.8rem" }}>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href={`mailto:${shop.email}`}>{shop.email}</a>
           </p>
           <p style={{ marginTop: "0.7rem" }}>
-            <a href={MAPS} target="_blank" rel="noreferrer">
-              {ADDRESS}
+            <a href={shop.maps} target="_blank" rel="noreferrer">
+              {shop.address}
             </a>
           </p>
           <ul className="hours">
             <li>
               <span>Counter</span>
-              <span>Mon–Sat 07:30–17:30</span>
+              <span>{shop.hours}</span>
             </li>
             <li>
               <span>WhatsApp</span>
@@ -58,19 +50,19 @@ export default function Contact() {
             </li>
             <li>
               <span>Facebook</span>
-              <span>Gcugcwa printing solutions</span>
+              <span>{shop.facebook}</span>
             </li>
             <li>
               <span>TikTok</span>
               <span>
-                <a href={TIKTOK} target="_blank" rel="noreferrer">
-                  @gcugcwa_printing13
+                <a href={shop.tiktok} target="_blank" rel="noreferrer">
+                  {shop.tiktokLabel}
                 </a>
               </span>
             </li>
             <li>
               <span>YouTube</span>
-              <span>Gcugcwa printing</span>
+              <span>{shop.youtube}</span>
             </li>
           </ul>
         </aside>
@@ -84,7 +76,7 @@ export default function Contact() {
           <label>
             What do you need?
             <select value={service} onChange={(e) => setService(e.target.value)}>
-              {services.map((item) => (
+              {(site.services || []).map((item) => (
                 <option key={item.code}>{item.title}</option>
               ))}
               <option>Reseller signup</option>
@@ -99,10 +91,7 @@ export default function Contact() {
           <button className="btn btn-gold" type="submit">
             Send on WhatsApp
           </button>
-          <p className="fine">
-            This opens WhatsApp on your phone or computer. Nothing is stored on this
-            website.
-          </p>
+          <p className="fine">This opens WhatsApp on your phone or computer. Nothing is stored on this website.</p>
         </form>
       </div>
     </div>

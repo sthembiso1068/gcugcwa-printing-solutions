@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { gallery, whatsappLink, workTabs } from "../data";
+import { useSite } from "../site";
 
 export default function Work() {
-  const cats = workTabs;
+  const { site, wa } = useSite();
+  const cats = site.workTabs || ["All"];
+  const gallery = (site.gallery || []).filter((item) => !item.hidden);
   const [cat, setCat] = useState("All");
   const [open, setOpen] = useState(null);
   const dialogRef = useRef(null);
   const items = useMemo(
     () => (cat === "All" ? gallery : gallery.filter((item) => item.cat === cat)),
-    [cat]
+    [cat, gallery]
   );
 
   useEffect(() => {
@@ -25,9 +27,7 @@ export default function Work() {
           Our <span>work.</span>
         </h1>
         <p className="lede">
-          Each tab uses the name printed on the poster: Printing Services, Business
-          Printing, Sublimation Printing, Canvas Frames, and Graduation Packages.
-          The pictures sit under the words that are actually on them.
+          These are finished jobs. Prices, packages, and course lists are written on their own pages.
         </p>
       </header>
       <div className="filters" role="tablist" aria-label="Filter the work">
@@ -70,7 +70,7 @@ export default function Work() {
       <div className="hero-actions">
         <a
           className="btn btn-gold"
-          href={whatsappLink("Hello Gcugcwa, I want something like the work on your site. ")}
+          href={wa("Hello Gcugcwa, I want something like the work on your site. ")}
           target="_blank"
           rel="noreferrer"
         >

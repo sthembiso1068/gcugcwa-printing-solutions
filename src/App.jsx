@@ -9,6 +9,7 @@ import Academy from "./pages/Academy";
 import Resellers from "./pages/Resellers";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Dashboard from "./pages/Dashboard";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -32,6 +33,7 @@ export default function App() {
           <Route path="resellers" element={<Resellers />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="dashboard" element={<Dashboard />} />
         </Route>
       </Routes>
     </>

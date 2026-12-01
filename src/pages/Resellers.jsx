@@ -1,53 +1,46 @@
-import { ADDRESS, whatsappLink } from "../data";
-
-const sells = [
-  "Personalised mugs",
-  "T-shirts",
-  "Phone covers",
-  "Business cards",
-  "Flyers and posters",
-  "Banners",
-  "Stickers and labels",
-  "Caps",
-];
+import { useSite } from "../site";
 
 export default function Resellers() {
+  const { site, wa } = useSite();
+  const reseller = site.reseller || {};
+
   return (
     <div className="page">
       <header className="page-intro">
-        <p className="kicker">Gcugcwa resellers</p>
+        <p className="kicker">{reseller.kicker}</p>
         <h1>
-          Your phone. <span>Our press.</span>
+          {reseller.title} <span>{reseller.titleEm}</span>
         </h1>
-        <p className="lede">
-          Unemployed youth and neighbours sell personalised print from WhatsApp.
-          There is no stock to buy and no machine to rent. Gcugcwa prints the paid
-          order. You keep the markup.
-        </p>
+        <p className="lede">{reseller.lede}</p>
       </header>
+      <p className="banner-line">{reseller.headline}</p>
       <div className="split-page">
         <article className="info-panel">
           <p className="kicker">Who it is for</p>
-          <h2>If you can send a status, you can sell.</h2>
+          <h2>{reseller.whoTitle}</h2>
           <ul className="checklist">
-            <li>No printing machine of your own</li>
-            <li>No stock sitting in the house</li>
-            <li>We send the designs and the price list</li>
-            <li>You take the order and the deposit on your phone</li>
-            <li>You earn when the customer has paid</li>
+            {(reseller.who || []).map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </article>
+        <article className="info-panel">
+          <p className="kicker">How it works</p>
+          <h2>Join the reseller platform.</h2>
+          <ul className="checklist">
+            {(reseller.points || []).map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
           <a
             className="btn btn-gold"
             style={{ marginTop: "1rem" }}
-            href={whatsappLink("Hello Gcugcwa, I want to join the reseller platform. My name is ")}
+            href={wa("Hello Gcugcwa, I want to join the reseller platform. My name is ")}
             target="_blank"
             rel="noreferrer"
           >
             Join on WhatsApp
           </a>
-        </article>
-        <article className="sheet-card">
-          <img src="/flyers/resellers.jpg" alt="Gcugcwa resellers platform poster" />
         </article>
       </div>
       <div className="section-head">
@@ -57,15 +50,21 @@ export default function Resellers() {
         </div>
       </div>
       <div className="fact-row">
-        {sells.map((item) => (
+        {(reseller.sells || []).map((item) => (
+          <span className="fact" key={item}>
+            {item}
+          </span>
+        ))}
+      </div>
+      <div className="fact-row" style={{ marginTop: "0.7rem" }}>
+        {(reseller.perks || []).map((item) => (
           <span className="fact" key={item}>
             {item}
           </span>
         ))}
       </div>
       <p className="lede" style={{ marginTop: "1.2rem" }}>
-        Production stays at {ADDRESS}. You do not deliver blanks or chase ink. You
-        find the customer.
+        Production stays at {site.shop?.address}. You do not deliver blanks or chase ink. You find the customer.
       </p>
     </div>
   );
